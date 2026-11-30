@@ -35,11 +35,11 @@ It covers the full story in 30 slides:
 - 🤖 **A guide-robot walkthrough** that turns the two abstract demos into one concrete story you can watch happen on the streets.
 - ♿ **Real presentation controls** — keyboard and touch navigation, a slide index, speaker notes, a sources dialog, fullscreen, and a hideable control bar.
 
-### The city keeps moving
+### The robot demo in motion
 
-Traffic loops the blocks, a tram runs its line, a race car drifts the ring road — and once in a while a police car takes off after it.
+The presentation's robot chapter now has a smoother, higher-frame-rate GIF: the robot receives the question, retrieves the city guide, follows the grounded route, and reaches Parkside while the city continues moving around it.
 
-![Traffic, a tram and a runaway race car in RAG City](media/cars.gif)
+![The robot demo in RAG City](media/robot-demo.gif)
 
 ## How it works
 
