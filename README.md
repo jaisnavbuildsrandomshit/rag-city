@@ -35,6 +35,12 @@ It covers the full story in 30 slides:
 - 🤖 **A guide-robot walkthrough** that turns the two abstract demos into one concrete story you can watch happen on the streets.
 - ♿ **Real presentation controls** — keyboard and touch navigation, a slide index, speaker notes, a sources dialog, fullscreen, and a hideable control bar.
 
+### The city keeps moving
+
+Traffic loops the blocks, a tram runs its line, a race car drifts the ring road — and once in a while a police car takes off after it.
+
+![Traffic, a tram and a runaway race car in RAG City](media/cars.gif)
+
 ## How it works
 
 - **Rendering:** [three.js](https://threejs.org) (vendored, no build step) with real-time shadows, an HDRI-lit sky, a custom day/night sky shader, and adaptive quality so it holds frame rate on modest hardware.
