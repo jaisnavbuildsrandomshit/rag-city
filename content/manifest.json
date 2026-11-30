@@ -1,0 +1,531 @@
+[
+  {
+    "n": 1,
+    "id": "s01",
+    "section": "The Case",
+    "inverse": true,
+    "title": "Retrieval-Augmented Generation gives a language model evidence before it speaks",
+    "subtitle": "A film-noir field guide to retrieval-augmented generation and agentic RAG.",
+    "body": [
+      "RAG improves the output of a large language model.",
+      "Before answering, the model consults a knowledge base outside its training data.",
+      "That extends the model to specialized domains and an organization's own knowledge."
+    ],
+    "notes": "Open on the case. RAG optimizes the output of a large language model by referencing an outside knowledge base before it generates a response. The source is separate from the model's training data. State plainly that the deck also covers agentic AI and agentic RAG near the end, as separate but related topics.",
+    "sources": ["C01"],
+    "sourceLabel": "AWS · What is Retrieval-Augmented Generation"
+  },
+  {
+    "n": 2,
+    "id": "s02",
+    "section": "The Case",
+    "title": "Retrieval finds the evidence, augmentation builds the file, generation writes the answer",
+    "subtitle": "Three words, three moves.",
+    "body": [
+      "Retrieval searches outside sources for useful material.",
+      "Augmentation adds what was found to the user's query.",
+      "Generation uses both to produce the response."
+    ],
+    "notes": "Take the term apart. Retrieval finds useful data in external sources. Augmentation adds the retrieved content to the user's query. Generation has the LLM write a response from both. Keep each definition to one plain sentence.",
+    "sources": ["C02", "C03", "C04"],
+    "sourceLabel": "GfG · What is RAG; Working of RAG"
+  },
+  {
+    "n": 3,
+    "id": "s03",
+    "section": "The Case",
+    "title": "Training data is frozen, so a model can sound certain and still be out of date",
+    "subtitle": "The limit that makes retrieval necessary.",
+    "body": [
+      "An LLM's training data is static.",
+      "Without outside evidence, answers can be outdated or generic when a specific, current answer is expected.",
+      "Generic models may also lack expertise in specialized fields."
+    ],
+    "notes": "The model learns from data up to a point in time. Without outside sources it can give old or generic answers, and it may lack depth in a specialized field. RAG is one way to address that limit.",
+    "sources": ["C05", "C06", "C07"],
+    "sourceLabel": "AWS · Why is RAG important; GfG · What problems does RAG solve"
+  },
+  {
+    "n": 4,
+    "id": "s04",
+    "section": "The Case",
+    "title": "RAG sends the model to sources the organization has already approved",
+    "subtitle": "A closed set of evidence, not the open web.",
+    "body": [
+      "RAG redirects the LLM to retrieve information from authoritative, pre-determined sources.",
+      "The organization chooses what counts as evidence and gains greater control over the generated text."
+    ],
+    "notes": "The key idea is control. The organization decides which sources are authoritative and available. Users also gain insight into how the response was produced, because the evidence can be inspected.",
+    "sources": ["C08", "C09"],
+    "sourceLabel": "AWS · Why is RAG important"
+  },
+  {
+    "n": 5,
+    "id": "s05",
+    "section": "The Case",
+    "title": "The case moves in one direction: source, search, file, answer",
+    "subtitle": "The whole procedure on one strip of film.",
+    "body": [
+      "External data is prepared and stored outside the model.",
+      "The query is matched against that store, and the relevant passages are returned.",
+      "The passages join the prompt, and the model writes a grounded response."
+    ],
+    "notes": "Use this as the map for everything that follows. The deck will open each stage in turn: the archive, the search, the file, and the answer. The process is directional even when a later agentic system adds decisions about where to look.",
+    "sources": ["C10", "C11", "C26", "C28"],
+    "sourceLabel": "GfG · Working of RAG; Components of RAG"
+  },
+  {
+    "n": 6,
+    "id": "s06",
+    "section": "The Archive",
+    "inverse": true,
+    "title": "External knowledge is everything the model did not learn in training",
+    "subtitle": "Act II · The archive",
+    "body": [
+      "An external knowledge source is new data outside the LLM's original training set.",
+      "It can hold domain-specific or general information."
+    ],
+    "notes": "Define the archive before showing its contents. External knowledge is new data outside the model's original training set. It is not the model's memory and it is not the open web by default; it is a source the system has been given.",
+    "sources": ["C13", "C14"],
+    "sourceLabel": "GfG · Components of RAG; AWS · Create external data"
+  },
+  {
+    "n": 7,
+    "id": "s07",
+    "section": "The Archive",
+    "title": "Evidence arrives as documents, database records, APIs, and long-form text",
+    "subtitle": "The archive is not one shelf.",
+    "body": [
+      "External data can come from multiple data sources.",
+      "It may exist in files, database records, or long-form text."
+    ],
+    "notes": "The archive accepts more than one format. AWS says external data can come from multiple data sources and may exist as files, database records, or long-form text. GfG lists documents, APIs, and databases as knowledge sources.",
+    "sources": ["C20", "C49", "C13"],
+    "sourceLabel": "AWS · Create external data; GfG · Components of RAG"
+  },
+  {
+    "n": 8,
+    "id": "s08",
+    "section": "The Archive",
+    "title": "Long documents are broken into passages before they enter the archive",
+    "subtitle": "Chunking gives every piece its own place.",
+    "body": [
+      "Chunking breaks large text into smaller, manageable chunks.",
+      "Each passage can then be embedded, stored, and retrieved on its own."
+    ],
+    "notes": "A long document is difficult to retrieve as a single object. Chunking divides it into smaller, manageable pieces. The deck calls those pieces passages. The archive stores the passages, not one undifferentiated block of text.",
+    "sources": ["C15"],
+    "sourceLabel": "GfG · Components of RAG"
+  },
+  {
+    "n": 9,
+    "id": "s09",
+    "section": "The Archive",
+    "title": "An embedding turns a passage into a set of numbers that carries its meaning",
+    "subtitle": "A fingerprint made of meaning, not words.",
+    "body": [
+      "An embedding model converts text into numerical vectors that capture semantic meaning.",
+      "The vector is a representation of the passage, not the passage itself."
+    ],
+    "notes": "The embedding model converts text into numerical vectors. Those vectors capture semantic meaning, which is what lets a system compare passages by meaning rather than by exact wording. Avoid describing the numbers as readable or as a code.",
+    "sources": ["C16", "C17"],
+    "sourceLabel": "GfG · Components of RAG; AWS · Create external data"
+  },
+  {
+    "n": 10,
+    "id": "s10",
+    "section": "The Archive",
+    "title": "A vector database keeps those representations ready for a similarity search",
+    "subtitle": "The filing cabinet for meaning.",
+    "body": [
+      "The vector database stores embeddings and enables similarity search.",
+      "It is the shelf the retriever searches when a query arrives."
+    ],
+    "notes": "The vector database stores embeddings and enables similarity search. It is the part of the archive that can be searched by meaning. The database does not decide the answer; it holds the representations the retriever compares.",
+    "sources": ["C18", "C19"],
+    "sourceLabel": "GfG · Components of RAG; AWS · Create external data"
+  },
+  {
+    "n": 11,
+    "id": "s11",
+    "section": "The Search",
+    "inverse": true,
+    "title": "Every search begins with the user's own words",
+    "subtitle": "Act III · The search",
+    "body": [
+      "The user input is the starting point.",
+      "The retrieval component uses that input to pull information from the external data source."
+    ],
+    "notes": "Bring the case into the present. The user supplies the input, and the retrieval component uses it to pull information from the external source. Nothing is retrieved until there is something to search for.",
+    "sources": ["C11"],
+    "sourceLabel": "AWS · How Retrieval-Augmented Generation works"
+  },
+  {
+    "n": 12,
+    "id": "s12",
+    "section": "The Search",
+    "title": "The query becomes a vector in the same language as the archive",
+    "subtitle": "One question, translated into numbers.",
+    "body": [
+      "The user query is converted into a vector representation.",
+      "That representation can then be compared with the stored embeddings."
+    ],
+    "notes": "The query is embedded with the same kind of model that embedded the passages. That shared numerical language is what makes comparison possible. The query itself has not changed; its representation has.",
+    "sources": ["C21"],
+    "sourceLabel": "AWS · Retrieve relevant information"
+  },
+  {
+    "n": 13,
+    "id": "s13",
+    "section": "The Search",
+    "title": "Relevance is a measurement, not a guess",
+    "subtitle": "The light table compares one fingerprint with many.",
+    "body": [
+      "The query vector is matched against the vector database.",
+      "Relevancy is calculated using mathematical vector calculations and representations."
+    ],
+    "notes": "The retriever compares the query vector with the vectors in the database. Relevancy comes from mathematical vector calculations. Do not invent similarity scores or thresholds; the deck shows proximity and match, not a fabricated number.",
+    "sources": ["C22", "C23"],
+    "sourceLabel": "AWS · Retrieve relevant information"
+  },
+  {
+    "n": 14,
+    "id": "s14",
+    "section": "The Search",
+    "title": "The retriever returns the passages that sit closest to the query",
+    "subtitle": "The archive answers with evidence, not everything.",
+    "body": [
+      "The retriever finds and returns the most relevant chunks from the database.",
+      "Documents come back because they are highly relevant to the input, not because they share a keyword."
+    ],
+    "notes": "The retriever returns the most relevant chunks. AWS describes the returned documents as highly relevant to the input. This is a selection, not a dump of the entire archive.",
+    "sources": ["C24", "C25"],
+    "sourceLabel": "GfG · Components of RAG; AWS · Retrieve relevant information"
+  },
+  {
+    "n": 15,
+    "id": "s15",
+    "section": "The Search",
+    "title": "Semantic search reads meaning, so it can find evidence that keyword search misses",
+    "subtitle": "Two magnifying glasses, two different kinds of sight.",
+    "body": [
+      "Semantic search can scan large, disparate databases and retrieve data more accurately.",
+      "Conventional keyword search in RAG produces limited results for knowledge-intensive tasks."
+    ],
+    "notes": "Contrast the two approaches. Keyword search depends on matching words. Semantic search uses representations of meaning and can scan large, disparate databases more accurately. The articles present semantic search as an enhancement to RAG results.",
+    "sources": ["C56", "C58", "C59"],
+    "sourceLabel": "AWS · RAG and semantic search"
+  },
+  {
+    "n": 16,
+    "id": "s16",
+    "section": "The File",
+    "inverse": true,
+    "title": "Retrieved passages are placed inside the model's input",
+    "subtitle": "Act IV · The file",
+    "body": [
+      "The relevant retrieved data is added in context to the prompt.",
+      "The passage keeps its identity as it moves from the archive into the file."
+    ],
+    "notes": "This is the hinge of the deck. Retrieval has produced evidence; augmentation puts that evidence into the model's input. The selected passage should be visually traceable from the archive to the prompt.",
+    "sources": ["C26", "C27"],
+    "sourceLabel": "GfG · Components of RAG; AWS · Augment the LLM prompt"
+  },
+  {
+    "n": 17,
+    "id": "s17",
+    "section": "The File",
+    "title": "The augmented prompt carries both the question and the evidence",
+    "subtitle": "One folder, two kinds of paper.",
+    "body": [
+      "The prompt augmentation layer combines the retrieved chunks with the user's query.",
+      "The user query and the relevant information are both given to the LLM."
+    ],
+    "notes": "The augmented prompt is not just the retrieved text. It combines the user's query with the retrieved chunks. Both are given to the language model, which is why the answer can respond to the question and stay anchored to the evidence.",
+    "sources": ["C28"],
+    "sourceLabel": "AWS · How Retrieval-Augmented Generation works"
+  },
+  {
+    "n": 18,
+    "id": "s18",
+    "section": "The File",
+    "title": "The model writes from the evidence in front of it and the training behind it",
+    "subtitle": "The typewriter uses both drawers.",
+    "body": [
+      "The LLM uses the new knowledge and its training data to create a response.",
+      "The response is grounded in the query and the retrieved knowledge."
+    ],
+    "notes": "The model does not discard its training data. It uses the new knowledge from the prompt and its existing training to create the response. The result is grounded in both the question and the retrieved passages.",
+    "sources": ["C29", "C47"],
+    "sourceLabel": "AWS · How RAG works; GfG · Components of RAG"
+  },
+  {
+    "n": 19,
+    "id": "s19",
+    "section": "The File",
+    "title": "A citation lets the reader follow the answer back to its evidence",
+    "subtitle": "Every claim should have a paper trail.",
+    "body": [
+      "The output can include citations or references to sources.",
+      "Users can look up the source documents themselves."
+    ],
+    "notes": "Attribution is the paper trail. The output can include citations or references, and users can look up the source documents themselves. That makes the answer inspectable rather than opaque.",
+    "sources": ["C30", "C31"],
+    "sourceLabel": "AWS · Enhanced user trust"
+  },
+  {
+    "n": 20,
+    "id": "s20",
+    "section": "The File",
+    "title": "The complete case file: external data, retrieval, augmentation, generation",
+    "subtitle": "One process, four stations, no missing paper.",
+    "body": [
+      "One process links the archive to the search, the search to the file, and the file to the answer.",
+      "The selected passage can be followed from source to response."
+    ],
+    "notes": "Pull the camera back. External data is prepared and stored; retrieval selects relevant passages; augmentation places them in the prompt; generation writes the response. The same passage can be followed across every station. This is the complete RAG workflow.",
+    "sources": ["C10", "C11", "C26", "C28", "C47"],
+    "sourceLabel": "GfG · Working of RAG; AWS · How RAG works"
+  },
+  {
+    "n": 21,
+    "id": "s21",
+    "section": "The Verdict",
+    "inverse": true,
+    "title": "RAG adds current information without retraining the model",
+    "subtitle": "Act V · The verdict",
+    "body": [
+      "RAG lets developers provide the latest research, statistics, or news.",
+      "It works without the need to retrain the model, and it is more cost-effective than retraining."
+    ],
+    "notes": "The first benefit is freshness without a retraining bill. Developers can provide current research, statistics, or news through the external source. RAG works without retraining the model and is described as a more cost-effective way to introduce new data.",
+    "sources": ["C34", "C35", "C36", "C37"],
+    "sourceLabel": "AWS · Current information; Cost-effective implementation"
+  },
+  {
+    "n": 22,
+    "id": "s22",
+    "section": "The Verdict",
+    "title": "Source attribution gives the reader a reason to trust the answer",
+    "subtitle": "The stamp is only as good as the evidence under it.",
+    "body": [
+      "RAG allows the LLM to present accurate information with source attribution.",
+      "This can increase trust and confidence in the generative AI solution."
+    ],
+    "notes": "Attribution is not decoration. AWS says RAG allows the LLM to present accurate information with source attribution, and that this can increase trust and confidence. Users can follow the citation and check the source themselves.",
+    "sources": ["C53", "C60"],
+    "sourceLabel": "AWS · Enhanced user trust"
+  },
+  {
+    "n": 23,
+    "id": "s23",
+    "section": "The Verdict",
+    "title": "Developers decide which evidence the model may use",
+    "subtitle": "The keys to the archive are held by the organization.",
+    "body": [
+      "Developers can control and change the model's information sources.",
+      "They can restrict sensitive information retrieval by authorization level and troubleshoot incorrect sources."
+    ],
+    "notes": "Control is the third benefit. Developers can change the information sources available to the model, restrict sensitive retrieval by authorization level, and troubleshoot sources that turn out to be wrong. This is governance, not just plumbing.",
+    "sources": ["C32", "C33", "C48"],
+    "sourceLabel": "AWS · More developer control"
+  },
+  {
+    "n": 24,
+    "id": "s24",
+    "section": "Case Demo A",
+    "demo": "A",
+    "title": "Case file: watch a leave request move through RAG",
+    "subtitle": "Model view · seven frames",
+    "body": [
+      "Follow one request through the stages, using the human-resources example from the AWS article."
+    ],
+    "notes": "This demo uses the AWS article's human-resources example. An employee's annual leave request is the input. The system represents the request as a vector, searches the library, retrieves the annual leave policy with the employee's past leave record, adds that evidence to the prompt, and generates a response that can cite its sources. Advance one frame at a time.",
+    "steps": [
+      {
+        "label": "Input: annual leave request",
+        "caption": "The system receives an employee's annual leave request as input.",
+        "visual": "A typed request card lands on the desk at the left edge of the model's view.",
+        "sources": ["C11", "C40"]
+      },
+      {
+        "label": "Input as a vector",
+        "caption": "The user query is converted to a vector representation.",
+        "visual": "The request card turns into a strip of numerical marks.",
+        "sources": ["C21"]
+      },
+      {
+        "label": "Search the library",
+        "caption": "The vector is matched with the vector databases that hold the external data.",
+        "visual": "A search beam crosses a wall of passage cards; the nearest matches light up.",
+        "sources": ["C22", "C19"]
+      },
+      {
+        "label": "Relevant documents",
+        "caption": "The annual leave policy documents are retrieved alongside the employee's past leave record.",
+        "visual": "Two folders slide out of the cabinet: the policy and the leave record.",
+        "sources": ["C41", "C25"]
+      },
+      {
+        "label": "Augmented prompt",
+        "caption": "The retrieved content is added to the prompt in context.",
+        "visual": "The request and the two folders are clipped into one case file.",
+        "sources": ["C27", "C03"]
+      },
+      {
+        "label": "Response generated",
+        "caption": "The query and the relevant information are both given to the LLM, which generates the response.",
+        "visual": "The case file feeds a typewriter, which types a response page.",
+        "sources": ["C28", "C04"]
+      },
+      {
+        "label": "Cited response",
+        "caption": "The response can include citations or references to the sources it used.",
+        "visual": "Citation tags and red threads lead from the response back to the two folders.",
+        "sources": ["C30", "C31"]
+      }
+    ],
+    "sources": ["C11", "C40", "C21", "C22", "C19", "C41", "C25", "C27", "C03", "C28", "C04", "C30", "C31"],
+    "sourceLabel": "AWS · How RAG works; Retrieve relevant information"
+  },
+  {
+    "n": 25,
+    "id": "s25",
+    "section": "The Investigator",
+    "inverse": true,
+    "title": "Traditional RAG follows a fixed procedure",
+    "subtitle": "Act VI · The investigator",
+    "body": [
+      "Traditional RAG is reactive and makes no autonomous decisions.",
+      "It follows predefined workflows and uses fixed, predefined sources such as documents and databases."
+    ],
+    "notes": "Set up the contrast. Traditional RAG is reactive: it follows a predefined workflow and draws on a fixed set of sources. It does not decide for itself where to look or whether the question needs a different approach.",
+    "sources": ["G01", "G02"],
+    "sourceLabel": "GfG · Agentic RAG; Traditional RAG vs agentic RAG"
+  },
+  {
+    "n": 26,
+    "id": "s26",
+    "section": "The Investigator",
+    "title": "Agentic AI sets a goal, chooses a course, and acts",
+    "subtitle": "The difference is behavior, not the size of the library.",
+    "body": [
+      "Agentic AI autonomously makes decisions, plans actions, and executes tasks toward specific goals with minimal human intervention.",
+      "It is defined by how it acts, not by the breadth of its knowledge."
+    ],
+    "notes": "Agentic AI is defined by behavior: it makes decisions, plans actions, and executes tasks toward goals with minimal human intervention. The GfG article explicitly says it is defined by how it acts, not by the breadth of its knowledge. Keep this separate from RAG until the next slide.",
+    "sources": ["A01", "A02", "A04"],
+    "sourceLabel": "GfG · Agentic AI"
+  },
+  {
+    "n": 27,
+    "id": "s27",
+    "section": "The Investigator",
+    "title": "Agentic RAG lets the agent decide what to retrieve and how to use it",
+    "subtitle": "The investigator chooses the door.",
+    "body": [
+      "Agentic RAG is proactive: it autonomously decides what to retrieve and how to act.",
+      "It can draw on multiple, diverse sources and route each query to the most appropriate source or tool."
+    ],
+    "notes": "Agentic RAG combines agentic decision-making with RAG's ability to pull in dynamic data. It is proactive, decides what to retrieve, and can use multiple diverse sources. A single-agent router sends each query to the most appropriate source or tool; a multi-agent design has a master agent coordinating specialized sub-agents.",
+    "sources": ["G03", "G04", "G05", "G06", "G07", "R01"],
+    "sourceLabel": "GfG · Agentic RAG; DataCamp · Agentic RAG"
+  },
+  {
+    "n": 28,
+    "id": "s28",
+    "section": "Case Demo B",
+    "demo": "B",
+    "title": "Agent view: watch the agent choose where to look",
+    "subtitle": "Agent view · eight frames",
+    "body": [
+      "Follow one query through the agent's decisions, as the GfG article describes its workflow."
+    ],
+    "notes": "This demo follows the GfG Agentic RAG working steps: query input, refinement, information sufficiency, source selection, retrieval, context integration, response generation, validation, and final output. The router picks the best source for the query. Point out that validation is part of the loop, not an afterthought.",
+    "steps": [
+      {
+        "label": "Query arrives and is refined",
+        "caption": "The user submits a query, which starts the process. An LLM agent reviews and rewrites it for clarity, if needed.",
+        "visual": "The query card enters the agent's desk, then is retyped with sharper wording.",
+        "sources": ["G13", "G14"]
+      },
+      {
+        "label": "Check for missing details",
+        "caption": "The agent checks whether further details are needed.",
+        "visual": "The agent scans the query with a lamp; gaps are marked in red.",
+        "sources": ["G15"]
+      },
+      {
+        "label": "Choose a source",
+        "caption": "The agent determines the best source for the query, and a single-agent router sends each query to the most appropriate data source or tool.",
+        "visual": "Three doors stand at the back of the room: vector database, APIs or tools, internet. One is chosen.",
+        "sources": ["G08", "G06"]
+      },
+      {
+        "label": "Retrieve context",
+        "caption": "The chosen source is queried and relevant context is collected.",
+        "visual": "Evidence folders come through the chosen door and land on the desk.",
+        "sources": ["G17"]
+      },
+      {
+        "label": "Combine with the query",
+        "caption": "Retrieved context is combined with the updated query.",
+        "visual": "The refined query and the evidence folders are clipped into one case file.",
+        "sources": ["G18"]
+      },
+      {
+        "label": "Generate a response",
+        "caption": "The LLM produces a response using the enhanced context and query.",
+        "visual": "The case file feeds the typewriter; a response page rolls out.",
+        "sources": ["G19"]
+      },
+      {
+        "label": "Validate the answer",
+        "caption": "The agent verifies whether the response is relevant to the original question.",
+        "visual": "A red check sweeps the response; the evidence is compared side by side.",
+        "sources": ["G20"]
+      },
+      {
+        "label": "Final output",
+        "caption": "If validated, the system delivers a precise, context-aware final response.",
+        "visual": "The response is stamped, filed, and sent out of the room.",
+        "sources": ["G21"]
+      }
+    ],
+    "sources": ["G13", "G14", "G15", "G08", "G06", "G17", "G18", "G19", "G20", "G21"],
+    "sourceLabel": "GfG · Agentic RAG; Working"
+  },
+  {
+    "n": 29,
+    "id": "s29",
+    "section": "The Record",
+    "title": "External knowledge, retrieval, and generation are one connected system",
+    "subtitle": "The case, closed.",
+    "body": [
+      "The archive supplies evidence, retrieval selects it, augmentation places it in the prompt, and generation turns it into an answer.",
+      "In agentic RAG, the agent decides which source to consult before retrieval begins."
+    ],
+    "notes": "Close the case. The archive supplies the evidence. Retrieval selects the relevant passages. Augmentation places them in the prompt. Generation turns that file into an answer. Agentic RAG adds a decision about where to look before retrieval. The articles do not say the agent replaces generation.",
+    "sources": ["C18", "C02", "C04", "G08"],
+    "sourceLabel": "GfG · Components of RAG; GfG · Agentic RAG"
+  },
+  {
+    "n": 30,
+    "id": "s30",
+    "section": "The Record",
+    "inverse": true,
+    "title": "Sources",
+    "subtitle": "The paper trail.",
+    "body": [
+      "AWS · What is Retrieval-Augmented Generation: https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+      "GfG · What is Retrieval-Augmented Generation (RAG): https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/",
+      "GfG · Agentic AI: https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai/",
+      "GfG · Agentic RAG: https://www.geeksforgeeks.org/artificial-intelligence/what-is-agentic-rag/",
+      "DataCamp · Agentic AI: https://www.datacamp.com/blog/agentic-ai",
+      "DataCamp · Agentic RAG: https://www.datacamp.com/blog/agentic-rag"
+    ],
+    "notes": "Name all six references. Every factual claim in the deck comes from these pages. The two DataCamp articles and the GfG Agentic RAG article support the agentic section; the AWS and GfG RAG articles support the RAG section.",
+    "sources": ["C01", "C02", "A01", "G01", "D01", "R01"],
+    "sourceLabel": "Sources"
+  }
+]

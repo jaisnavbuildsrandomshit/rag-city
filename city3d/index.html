@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG City: Retrieval-Augmented Generation</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #b9def4; }
+    #city { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+    #city[hidden], #fallback[hidden] { display: none !important; }
+    #fallback, noscript p {
+      position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 24px; box-sizing: border-box;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; background: #eef6fb; color: #12303f; font: 18px/1.5 system-ui, sans-serif;
+    }
+    #fallback p { max-width: 40em; }
+  </style>
+  <link rel="stylesheet" href="./ui.css">
+  <link rel="stylesheet" href="./miniature-glass.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <canvas id="city"></canvas>
+  <div id="fallback" role="alert" hidden>
+    <p id="fallback-message">The 3D city presentation cannot be shown in this browser.</p>
+  </div>
+  <noscript><p>The 3D city presentation needs JavaScript, which is turned off in this browser.</p></noscript>
+</body>
+</html>

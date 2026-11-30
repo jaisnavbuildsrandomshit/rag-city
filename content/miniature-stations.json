@@ -1,0 +1,8 @@
+[
+  {"id":"mini-west","centre":[-24,4.6,26.1],"landmark":{"label":"Market Square","position":[-24,8.6,16]},"width":8.4,"height":4.8,"slides":[1,2,3,4,5]},
+  {"id":"mini-rail","centre":[-8,5.1,26.1],"landmark":{"label":"Tram District","position":[-14.5,8.2,15]},"width":8.4,"height":4.8,"slides":[6,7,8,9,10]},
+  {"id":"mini-civic","centre":[8,5.5,26.1],"landmark":{"label":"Civic Quarter","position":[9,11.8,14]},"width":8.4,"height":4.8,"slides":[11,12,13,14,15]},
+  {"id":"mini-east","centre":[24,5.0,26.1],"landmark":{"label":"East Village","position":[23,10,15]},"width":8.4,"height":4.8,"slides":[16,17,18,19,20]},
+  {"id":"mini-school","centre":[9,9.6,19.9],"landmark":{"label":"School District","position":[10,15.3,0]},"width":8.4,"height":4.8,"slides":[21,22,23,24]},
+  {"id":"mini-park","centre":[24,6.4,-6.0],"landmark":{"label":"Parkside","position":[25,10.2,-16]},"width":8.4,"height":4.8,"slides":[25,26,27,28,29,30]}
+]

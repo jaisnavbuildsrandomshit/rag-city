@@ -1,0 +1,291 @@
+/* city3d/ui.css — the controls only; every rule is scoped under .cityui.
+   Light type on a dark ink surface, built to hold over bright sky and sunlit facades. */
+
+.cityui {
+  --ink: 11, 18, 30;
+  --text: #f7f9fc;
+  --soft: #d6deea;
+  --accent: #ffd27a;
+  --line: rgba(255, 255, 255, 0.16);
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cityui *,
+.cityui *::before,
+.cityui *::after { box-sizing: border-box; }
+
+.cityui h1,
+.cityui h2,
+.cityui h3,
+.cityui p,
+.cityui ol { margin: 0; padding: 0; }
+
+.cityui [hidden] { display: none !important; }
+
+.cityui :focus-visible {
+  outline: 3px solid #ffd27a;
+  outline-offset: 2px;
+}
+
+.cityui-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cityui .cityui-eyebrow {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* ---------- references (Sources dialog) ---------- */
+
+.cityui .cityui-refs {
+  margin-top: 16px;
+  padding-left: 1.5em;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.cityui-refs li { padding: 5px 0; }
+.cityui-refs li::marker { color: var(--accent); font-weight: 700; }
+.cityui-refs a {
+  color: var(--text);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.cityui-refs a:hover { color: var(--accent); }
+/* ---------- chrome ---------- */
+
+.cityui-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  /* Nearly opaque instead of blurred: one less backdrop pass over the live canvas. */
+  background: rgba(var(--ink), 0.88);
+  box-shadow: 0 8px 28px rgba(4, 10, 22, 0.32);
+  pointer-events: auto;
+}
+.cityui-group { display: flex; align-items: center; gap: 2px; }
+
+.cityui-btn {
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cityui-btn:hover { background: rgba(255, 255, 255, 0.13); }
+.cityui-btn:disabled,
+.cityui-btn[aria-disabled="true"] { opacity: 0.38; cursor: default; background: transparent; }
+.cityui-arrow { min-width: 42px; padding: 0 10px 4px; font-size: 28px; line-height: 1; }
+
+.cityui-readout {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 7.5em;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.cityui-readout-step { color: var(--accent); }
+.cityui-readout-step:empty { display: none; }
+
+.cityui-city-switch { display: inline-block; margin: 0 0 14px; color: var(--accent); }
+
+/* ---------- dialogs ---------- */
+
+.cityui-dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(80vh, 760px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgb(var(--ink));
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+.cityui-dialog[open] { display: flex; flex-direction: column; }
+.cityui-dialog::backdrop { background: rgba(6, 12, 22, 0.55); }
+.cityui-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.cityui-dialog h2 { font-size: 20px; }
+.cityui-dialog h3 { margin: 4px 0 12px; font-size: 19px; line-height: 1.3; text-wrap: balance; }
+.cityui-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 22px 22px;
+}
+.cityui-dialog-body > p:not([class]) { font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.cityui-dialog-body > .cityui-source-label { margin-bottom: 22px; }
+
+.cityui-dialog-index .cityui-dialog-body { padding: 8px; }
+.cityui-index { list-style: none; }
+.cityui-entry {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.cityui-entry:hover { background: rgba(255, 255, 255, 0.1); }
+.cityui-entry[aria-current="true"] { background: rgba(255, 210, 122, 0.17); }
+.cityui-entry:disabled { opacity: 0.4; cursor: default; }
+.cityui .cityui-entry:focus-visible { outline-offset: -3px; }
+.cityui-entry-n { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- loading ---------- */
+
+.cityui.is-busy .cityui-bar { visibility: hidden; }
+
+.cityui-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at center, rgba(var(--ink), 0.55), rgba(var(--ink), 0.2) 75%);
+}
+.cityui-loading-box {
+  width: min(360px, 100%);
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(var(--ink), 0.9);
+  text-align: center;
+}
+.cityui-loading-label { font-size: 17px; font-weight: 600; text-wrap: pretty; }
+.cityui-track {
+  height: 6px;
+  margin: 14px 0 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.cityui-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms linear;
+}
+.cityui-track.is-indeterminate .cityui-fill {
+  width: 35%;
+  transform: none;
+  animation: cityui-slide 1.2s ease-in-out infinite alternate;
+}
+@keyframes cityui-slide {
+  from { margin-left: 0; }
+  to { margin-left: 65%; }
+}
+.cityui .cityui-percent {
+  min-height: 1.5em;
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 720px) {
+  .cityui-bar { bottom: 8px; }
+  .cityui-btn { padding-inline: 9px; }
+}
+
+.cityui .cityui-credits { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; line-height: 1.45; }
+.cityui .cityui-credits a { color: inherit; }
+.cityui .cityui-source-label { font-size: 17px; }
+
+/* ---------- hide / show the control bar ---------- */
+/* `translate` composes with the bar's own centring transform, so the slide-away never fights it. */
+.cityui-bar {
+  transition: translate 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+.cityui-bar.cityui-bar-tucked {
+  translate: calc(50vw + 100%) 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cityui-hide { min-width: 38px; padding: 0 10px 2px; font-size: 22px; line-height: 1; }
+.cityui-showtab {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  width: 30px;
+  height: 48px;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  background: rgba(var(--ink), 0.78);
+  color: var(--text);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+  animation: cityui-tab-in 0.38s ease;
+}
+.cityui-showtab:hover, .cityui-showtab:focus-visible { opacity: 1; }
+.cityui-showtab[hidden] { display: none; }
+@keyframes cityui-tab-in { from { translate: 100% 0; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cityui-bar, .cityui-showtab { transition: none; animation: none; }
+}
