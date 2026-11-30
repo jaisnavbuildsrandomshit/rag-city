@@ -37,9 +37,9 @@ It covers the full story in 30 slides:
 
 ### The robot demo in motion
 
-The presentation's robot chapter now has a smoother, higher-frame-rate GIF: the robot receives the question, retrieves the city guide, follows the grounded route, and reaches Parkside while the city continues moving around it.
+The presentation's robot chapter now has a slower, smoother 30-fps GIF: the robot receives the question, retrieves the city guide, follows the grounded route, and reaches Parkside while the city continues moving around it.
 
-![The robot demo in RAG City](media/robot-demo.gif)
+![The robot demo in RAG City](media/robot-demo-slow.gif)
 
 ## How it works
 
